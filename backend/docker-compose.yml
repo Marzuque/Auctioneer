@@ -1,0 +1,28 @@
+# Local development: a Postgres database plus the API.  docker compose up --build
+# The database is on host port 5434 so it doesn't clash with a Postgres already on 5432.
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: auctioneer
+      POSTGRES_PASSWORD: auctioneer
+      POSTGRES_DB: auctioneer
+    ports: ["5434:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U auctioneer"]
+      interval: 2s
+      retries: 15
+
+  api:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://auctioneer:auctioneer@db:5432/auctioneer
+    ports: ["8000:8000"]
+    volumes: ["./models:/srv/models:ro"]
+    depends_on:
+      db: {condition: service_healthy}
+
+volumes:
+  pgdata:

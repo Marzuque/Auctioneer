@@ -1,0 +1,13 @@
+{
+  "id": "example-not-real",
+  "name": "EXAMPLE ONLY - not real Copart fees",
+  "notes": "Made-up numbers so the max-bid calculation can be tried out. Replace with a schedule copied from the auction's published buyer fee chart for the dealer's account type before anyone relies on it.",
+  "fixed_fees": 100,
+  "bands": [
+    {"min_price": 0, "flat_fee": 50, "percent_fee": 0},
+    {"min_price": 500, "flat_fee": 150, "percent_fee": 0},
+    {"min_price": 1000, "flat_fee": 300, "percent_fee": 0},
+    {"min_price": 3000, "flat_fee": 400, "percent_fee": 0},
+    {"min_price": 8000, "flat_fee": 0, "percent_fee": 6.0}
+  ]
+}
