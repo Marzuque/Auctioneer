@@ -11,3 +11,8 @@ __pycache__/
 .pytest_cache/
 .venv/
 venv/
+
+# Backend
+.env
+# Model files are built from the SPV data, so they stay private too.
+backend/models/
